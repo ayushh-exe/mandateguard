@@ -1,13 +1,13 @@
 import redis
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
 
 from app.config import settings
+from app.db import engine
 
 app = FastAPI(title=settings.app_name, version="0.1.0")
 
-engine = create_engine(settings.database_url, pool_pre_ping=True)
 redis_client = redis.Redis.from_url(settings.redis_url)
 
 

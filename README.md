@@ -17,7 +17,7 @@ When an AI agent buys something for you, how does the system know you approved i
 Python, FastAPI, PostgreSQL, Redis, Kafka, scikit-learn, Docker
 
 ## Status
-Day 2: FastAPI skeleton with health and readiness checks.
+Day 3: Database schema and migrations (SQLAlchemy + Alembic).
 
 > Uses fake card numbers and synthetic data only.
 
