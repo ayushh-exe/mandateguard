@@ -11,5 +11,5 @@
 
 ## Day 3
 - Added SQLAlchemy models (users, agents, tokens, mandates, payments) and the first Alembic migration.
-- Money is NUMERIC(12,2); CHECK constraints stop overspent mandates at the database level.
+- Money is NUMERIC(12,2) not float; CHECK constraints stop overspent mandates at the database level.
 - Learned: primary/foreign keys, constraints, migrations, why float is unsafe for money.
