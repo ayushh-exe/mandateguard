@@ -3,10 +3,12 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
+from app.routes import router
 from app.config import settings
 from app.db import engine
 
 app = FastAPI(title=settings.app_name, version="0.1.0")
+app.include_router(router)
 
 redis_client = redis.Redis.from_url(settings.redis_url)
 

@@ -17,7 +17,7 @@ When an AI agent buys something for you, how does the system know you approved i
 Python, FastAPI, PostgreSQL, Redis, Kafka, scikit-learn, Docker
 
 ## Status
-Day 3: Database schema and migrations (SQLAlchemy + Alembic).
+Day 4: Mandate and payment API with idempotency.
 
 > Uses fake card numbers and synthetic data only.
 
@@ -30,3 +30,11 @@ cp .env.example .env
 uvicorn app.main:app --reload
 ```
 API docs at http://127.0.0.1:8000/docs
+
+## API (so far)
+| Method | Path | Purpose |
+|---|---|---|
+| POST | /mandates | Create a spend mandate for an agent |
+| GET | /mandates/{id} | Read a mandate and its spent total |
+| POST | /payments | Attempt a payment (requires `Idempotency-Key` header) |
+| GET | /health, /health/ready | Liveness and readiness |
